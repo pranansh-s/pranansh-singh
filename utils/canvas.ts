@@ -60,7 +60,7 @@ export class DelaunaySystem {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d', { alpha: false })!;
     this.isDesktop = window.innerWidth >= 768;
-    this.count = count ?? (this.isDesktop ? 400 : 150);
+    this.count = count ?? (this.isDesktop ? 200 : 80);
     this.resize();
     this.initPoints();
 
@@ -107,7 +107,7 @@ export class DelaunaySystem {
     }
   }
 
-  private drawTriangle(i1: number, i2: number, i3: number) {
+  private drawTriangle(i1: number, i2: number, i3: number, rgbPrefix: string) {
     const p1 = this.vertices[i1];
     const p2 = this.vertices[i2];
     const p3 = this.vertices[i3];
@@ -130,8 +130,7 @@ export class DelaunaySystem {
     }
 
     const opacity = Math.abs(p1[0] * (p2[1] - p3[1]) + p2[0] * (p3[1] - p1[1]) + p3[0] * (p1[1] - p2[1])) / 3e4;
-
-    const { r, g, b } = this.color;
+    const alpha = opacity * visibility;
 
     this.ctx.beginPath();
     this.ctx.moveTo(p1[0], p1[1]);
@@ -139,8 +138,8 @@ export class DelaunaySystem {
     this.ctx.lineTo(p3[0], p3[1]);
     this.ctx.closePath();
 
-    this.ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${opacity * visibility * 2})`;
-    this.ctx.strokeStyle = `rgba(0, 0, 0, ${opacity * visibility * 0.25})`;
+    this.ctx.fillStyle = `${rgbPrefix}${alpha * 2})`;
+    this.ctx.strokeStyle = `rgba(0, 0, 0, ${alpha * 0.25})`;
     this.ctx.fill();
     this.ctx.stroke();
   }
@@ -156,7 +155,42 @@ export class DelaunaySystem {
     this.color.b += (this.targetColor.b - this.color.b) * speed;
   }
 
+  private drawFrame(advancePoints: boolean) {
+    this.lerpColor();
+
+    this.ctx.fillStyle = this.cachedBgStyle;
+    this.ctx.fillRect(0, 0, this.width, this.height);
+
+    for (let i = 0; i < this.count; i++) {
+      const p = this.points[i];
+      if (advancePoints) p.update(this.width, this.height);
+      this.vertices[i][0] = p.x;
+      this.vertices[i][1] = p.y;
+    }
+
+    this.vertices[this.count][0] = 0;
+    this.vertices[this.count][1] = 0;
+    this.vertices[this.count + 1][0] = this.width;
+    this.vertices[this.count + 1][1] = 0;
+    this.vertices[this.count + 2][0] = 0;
+    this.vertices[this.count + 2][1] = this.height;
+    this.vertices[this.count + 3][0] = this.width;
+    this.vertices[this.count + 3][1] = this.height;
+
+    const triangles = delaunayFast.triangulate(this.vertices);
+    const rgbPrefix = `rgba(${Math.round(this.color.r)}, ${Math.round(this.color.g)}, ${Math.round(this.color.b)}, `;
+
+    for (let i = 0; i < triangles.length; i += 3) {
+      this.drawTriangle(triangles[i], triangles[i + 1], triangles[i + 2], rgbPrefix);
+    }
+  }
+
   public start() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.drawFrame(false);
+      return;
+    }
+
     const targetFps = this.isDesktop ? DESKTOP_FPS : MOBILE_FPS;
     const frameInterval = 1000 / targetFps;
     const render = (now: number) => {
@@ -167,32 +201,7 @@ export class DelaunaySystem {
       const delta = now - this.lastFrameTime;
       if (delta < frameInterval) return;
       this.lastFrameTime = now - (delta % frameInterval);
-      this.lerpColor();
-
-      this.ctx.fillStyle = this.cachedBgStyle;
-      this.ctx.fillRect(0, 0, this.width, this.height);
-
-      for (let i = 0; i < this.count; i++) {
-        const p = this.points[i];
-        p.update(this.width, this.height);
-        this.vertices[i][0] = p.x;
-        this.vertices[i][1] = p.y;
-      }
-
-      this.vertices[this.count][0] = 0;
-      this.vertices[this.count][1] = 0;
-      this.vertices[this.count + 1][0] = this.width;
-      this.vertices[this.count + 1][1] = 0;
-      this.vertices[this.count + 2][0] = 0;
-      this.vertices[this.count + 2][1] = this.height;
-      this.vertices[this.count + 3][0] = this.width;
-      this.vertices[this.count + 3][1] = this.height;
-
-      const triangles = delaunayFast.triangulate(this.vertices);
-
-      for (let i = 0; i < triangles.length; i += 3) {
-        this.drawTriangle(triangles[i], triangles[i + 1], triangles[i + 2]);
-      }
+      this.drawFrame(true);
     };
 
     this.animationId = requestAnimationFrame(render);

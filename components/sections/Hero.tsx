@@ -9,63 +9,46 @@ import { draggableSpringConfig } from '@/constants/motion';
 const Hero = () => (
   <HeroContainer id="hero" aria-label="Hero">
     <Canvas />
-    <DotGrid />
 
-    <HeroFrame
-      initial={{ opacity: 0, scale: 0.98 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 1, delay: 0.3 }}
-    >
-      <CornerStatus $position="topLeft">
-        <StatusIndicator /> [sys_status // active]
-      </CornerStatus>
-      <CornerStatus $position="bottomRight">[role // software_developer]</CornerStatus>
-
-      <CornerCrosshair $position="topLeft">+</CornerCrosshair>
-      <CornerCrosshair $position="topRight">+</CornerCrosshair>
-      <CornerCrosshair $position="bottomLeft">+</CornerCrosshair>
-      <CornerCrosshair $position="bottomRight">+</CornerCrosshair>
-
-      <HeroHeader>
-        <NameTag
-          initial={{ x: -200, opacity: 0 }}
-          whileInView={{ x: 0, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          pranansh
-        </NameTag>
-        <MutedTagline
-          initial={{ y: 30, opacity: 0 }}
-          viewport={{ once: true }}
-          whileInView={{ y: 0, opacity: 1 }}
-          {...draggableSpringConfig}
-          transition={{ delay: 0.4 }}
-          drag
-        >
-          ship fast. ship clean.
-        </MutedTagline>
-        <HandwrittenQuote
-          initial={{ y: 30, opacity: 0 }}
-          viewport={{ once: true }}
-          whileInView={{ y: 0, opacity: 1 }}
-          {...draggableSpringConfig}
-          transition={{ delay: 0.5 }}
-          drag
-        >
-          your weird idea? let&apos;s build it.
-        </HandwrittenQuote>
-        <AnimatedArrow />
-        <LastNameTag
-          initial={{ x: 100, opacity: 0 }}
-          viewport={{ once: true }}
-          whileInView={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          singh
-        </LastNameTag>
-      </HeroHeader>
-    </HeroFrame>
+    <HeroHeader>
+      <NameTag
+        initial={{ x: -200, opacity: 0 }}
+        whileInView={{ x: 0, opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+      >
+        pranansh
+      </NameTag>
+      <MutedTagline
+        initial={{ y: 30, opacity: 0 }}
+        viewport={{ once: true }}
+        whileInView={{ y: 0, opacity: 1 }}
+        {...draggableSpringConfig}
+        transition={{ delay: 0.4 }}
+        drag
+      >
+        ship fast. ship clean.
+      </MutedTagline>
+      <HandwrittenQuote
+        initial={{ y: 30, opacity: 0 }}
+        viewport={{ once: true }}
+        whileInView={{ y: 0, opacity: 1 }}
+        {...draggableSpringConfig}
+        transition={{ delay: 0.5 }}
+        drag
+      >
+        your weird idea? let&apos;s build it.
+      </HandwrittenQuote>
+      <AnimatedArrow />
+      <LastNameTag
+        initial={{ x: 100, opacity: 0 }}
+        viewport={{ once: true }}
+        whileInView={{ x: 0, opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+      >
+        singh
+      </LastNameTag>
+    </HeroHeader>
   </HeroContainer>
 );
 
@@ -85,32 +68,10 @@ const HeroContainer = tw.section`
   sm:px-12
 `;
 
-const DotGrid = tw.div`
-  pointer-events-none
-  absolute
-  inset-0
-  [background-image:radial-gradient(rgba(245,241,249,0.08)_1px,transparent_0)]
-  [background-size:24px_24px]
-  [-webkit-mask-image:radial-gradient(circle_at_center,transparent_20%,black_75%)]
-  [mask-image:radial-gradient(circle_at_center,transparent_20%,black_75%)]
-`;
-
-const HeroFrame = tw(motion.div)`
-  relative
-  flex
-  items-center
-  justify-center
-  rounded-xl
-  border
-  border-primary/[0.04]
-  bg-primary/[0.005]
-  p-8
-  md:p-12
-`;
-
 const HeroHeader = tw.header`
   grid
   w-full
+  max-w-7xl
   grid-cols-3
   items-center
   justify-items-end
@@ -118,14 +79,6 @@ const HeroHeader = tw.header`
   px-sm
   sm:gap-0
   sm:px-0
-`;
-
-const StatusIndicator = tw.div`
-  mr-3
-  h-2
-  w-2
-  rounded-full
-  bg-green-400
 `;
 
 const NameTag = tw(motion.h1)`
@@ -166,6 +119,7 @@ const MutedTagline = tw(motion.sub)`
   hov
   mt-auto
   hidden
+  select-none
   whitespace-nowrap
   font-outerRegular
   text-xl
@@ -183,6 +137,7 @@ const HandwrittenQuote = tw(motion.sub)`
   mb-auto
   hidden
   w-[15rem]
+  select-none
   font-cedarville
   text-2xl
   !leading-[3rem]
@@ -197,30 +152,3 @@ const HandwrittenQuote = tw(motion.sub)`
   xl:text-3xl
   xl:text-4xl
 `;
-
-const CornerCrosshair = tw.div<{ $position: 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight' }>`
-  pointer-events-none
-  absolute
-  font-outerRegular
-  text-sm
-  text-primary/20
-  transition-opacity
-  duration-300
-  ${p => p.$position === 'topLeft' && 'top-0 left-0 -translate-x-1/2 -translate-y-1/2'}
-  ${p => p.$position === 'topRight' && 'top-0 right-0 translate-x-1/2 -translate-y-1/2'}
-  ${p => p.$position === 'bottomLeft' && 'bottom-0 left-0 -translate-x-1/2 translate-y-1/2'}
-  ${p => p.$position === 'bottomRight' && 'bottom-0 right-0 translate-x-1/2 translate-y-1/2'} `;
-
-const CornerStatus = tw.div<{ $position: 'topLeft' | 'bottomRight' }>`
-  pointer-events-none
-  absolute
-  flex
-  items-center
-  font-outerRegular
-  text-[8px]
-  uppercase
-  tracking-widest
-  text-primary/40
-  sm:text-[10px]
-  ${p => p.$position === 'topLeft' && '-top-6 left-0'}
-  ${p => p.$position === 'bottomRight' && '-bottom-6 right-0'} `;
