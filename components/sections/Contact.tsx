@@ -4,15 +4,12 @@ import { motion } from 'framer-motion';
 import tw from 'tailwind-styled-components';
 
 import Header from '@/components/ui/Header';
-import LazyLottie from '@/components/ui/LazyLottie';
 
 import { staggerContainer, swipeUpRevealChild } from '@/constants/motion';
 
-const loadGameLottie = () => import('@/public/lottie/game.json').then(m => m.default);
-
 const inputFields = [
-  { name: 'name', label: '[01 // name]', type: 'text', placeholder: 'what do i call you?' },
-  { name: 'email', label: '[02 // email]', type: 'email', placeholder: 'where do i reply?' },
+  { name: 'name', label: 'Name', type: 'text', placeholder: 'what should I call you?' },
+  { name: 'email', label: 'Email', type: 'email', placeholder: 'where should I reply?' },
 ] as const;
 
 const Contact = () => {
@@ -33,7 +30,7 @@ const Contact = () => {
 
   return (
     <ContactContainer id="connect" aria-label="Connect With Me">
-      <Header title="let's_connect" />
+      <Header title="contact" />
       <ContactContent>
         <StyledForm {...staggerContainer} onSubmit={handleMailSend}>
           {inputFields.map(field => (
@@ -51,24 +48,21 @@ const Contact = () => {
             </Field>
           ))}
           <Field {...swipeUpRevealChild}>
-            <FieldLabel htmlFor="body">[03 // message]</FieldLabel>
+            <FieldLabel htmlFor="body">Message</FieldLabel>
             <StyledTextArea
               id="body"
               name="body"
               value={formData.body}
-              placeholder="let's talk about . . ."
+              placeholder="tell me about what you're building..."
               onChange={handleInputChange}
               rows={4}
               required
             />
           </Field>
           <SubmitButton aria-label="Send message" type="submit" whileTap={{ scale: 0.97 }} {...swipeUpRevealChild}>
-            let&apos;s go <SubmitArrow aria-hidden>&rarr;</SubmitArrow>
+            Send message <SubmitArrow aria-hidden>&rarr;</SubmitArrow>
           </SubmitButton>
         </StyledForm>
-        <LottieWrapper>
-          <LazyLottie loader={loadGameLottie} />
-        </LottieWrapper>
       </ContactContent>
     </ContactContainer>
   );
@@ -91,22 +85,18 @@ const ContactContainer = tw.section`
 
 const ContactContent = tw.div`
   flex
-  flex-col-reverse
-  items-center
-  gap-10
-  xl:flex-row
-  xl:items-center
-  xl:gap-16
+  flex-col
+  items-start
 `;
 
 const StyledForm = tw(motion.form)`
   flex
   w-full
+  max-w-3xl
   flex-col
   gap-10
   font-outerRegular
   sm:gap-12
-  xl:w-3/5
 `;
 
 const Field = tw(motion.div)`
@@ -121,25 +111,25 @@ const FieldLabel = tw.label`
   text-xs
   uppercase
   tracking-widest
-  text-primary/60
+  text-primary/75
   transition-colors
   duration-300
-  group-focus-within:text-secondary/80
+  group-focus-within:text-secondary
 `;
 
 const StyledInput = tw.input`
   hov
   w-full
   border-b-2
-  border-primary/10
+  border-primary/15
   bg-transparent
   py-3
   text-xl
-  text-primary/90
+  text-primary/95
   transition-[border-color]
   duration-300
-  placeholder:text-primary/40
-  focus:border-secondary/60
+  placeholder:text-primary/45
+  focus:border-secondary/70
   focus:outline-none
   sm:py-4
   sm:text-3xl
@@ -151,15 +141,15 @@ const StyledTextArea = tw.textarea`
   w-full
   resize-none
   border-b-2
-  border-primary/10
+  border-primary/15
   bg-transparent
   py-3
   text-xl
-  text-primary/90
+  text-primary/95
   transition-[border-color]
   duration-300
-  placeholder:text-primary/40
-  focus:border-secondary/60
+  placeholder:text-primary/45
+  focus:border-secondary/70
   focus:outline-none
   sm:py-4
   sm:text-3xl
@@ -191,13 +181,4 @@ const SubmitArrow = tw.span`
   transition-transform
   duration-300
   group-hover:translate-x-3
-`;
-
-const LottieWrapper = tw.div`
-  pointer-events-none
-  w-full
-  max-w-md
-  self-center
-  xl:w-2/5
-  xl:max-w-2xl
 `;

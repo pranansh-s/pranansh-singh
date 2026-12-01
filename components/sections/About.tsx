@@ -4,14 +4,10 @@ import { HTMLMotionProps, motion } from 'framer-motion';
 import tw from 'tailwind-styled-components';
 
 import Header from '@/components/ui/Header';
-import LazyLottie from '@/components/ui/LazyLottie';
 
 import { staggerContainer, swipeUpRevealChild } from '@/constants/motion';
 import { Card, RowAll, RowAllResponsive } from '@/constants/skills';
 import { IconLink, SocialLinks } from '@/constants/socials';
-
-const loadMarioLottie = () => import('@/public/lottie/mario.json').then(m => m.default);
-const loadAmongUsLottie = () => import('@/public/lottie/among-us.json').then(m => m.default);
 
 interface HoverSkillCardProps extends HTMLMotionProps<'div'> {
   item: Card;
@@ -77,19 +73,16 @@ const Carousel = () => (
 const About = () => (
   <AboutContainer id="about" aria-label="About me">
     <TopVignette />
-    <Header title="about_me" />
+    <Header title="about" />
     <AboutMeContent {...staggerContainer}>
       <motion.p {...swipeUpRevealChild}>
-        Hey there! I&apos;m <DeveloperName>&lt;PrananshSingh/&gt;</DeveloperName>, a software developer fueled by a deep
-        curiosity for how things work under the hood. For me, programming isn&apos;t just about writing code; it&apos;s
-        a creative craft. I love the process of translating complex, abstract ideas into tangible, polished digital
-        tools that feel natural to use.
+        Hey, I&apos;m <DeveloperName>Pranansh Singh</DeveloperName> — a systems and frontend engineer who likes knowing
+        what happens beneath the surface. Whether it&apos;s a Rust game engine, a Game Boy Advance emulator, or a
+        multiplayer web app, I enjoy turning low-level ideas into fast, tactile software.
       </motion.p>
       <motion.p {...swipeUpRevealChild}>
-        I thrive at the intersection of aesthetics and solid engineering. I believe software should not only look
-        exceptionally premium but also run with absolute efficiency. From buttery-smooth 60fps micro-interactions to
-        fine-tuning database indexes and optimizing layout render cycles, I focus on the tiny details that separate the
-        good from the outstanding.
+        I care about the details people feel even when they can&apos;t name them: clean state boundaries, predictable
+        performance, and interfaces that stay responsive under real load.
       </motion.p>
       <SocialLinkContainer>
         {SocialLinks.map((item: IconLink, idx: number) => (
@@ -107,24 +100,6 @@ const About = () => (
       </SocialLinkContainer>
     </AboutMeContent>
     <Carousel />
-    <CharacterContainer>
-      <MarioWrapper
-        initial={{ x: '-750%' }}
-        animate={{ x: '750%' }}
-        viewport={{ once: true }}
-        transition={{ duration: 16, repeat: Infinity, repeatType: 'loop' }}
-      >
-        <LazyLottie loader={loadMarioLottie} />
-      </MarioWrapper>
-      <AmongUsWrapper
-        initial={{ x: '-750%' }}
-        animate={{ x: '750%' }}
-        viewport={{ once: true }}
-        transition={{ duration: 12, repeat: Infinity, repeatType: 'loop' }}
-      >
-        <LazyLottie loader={loadAmongUsLottie} />
-      </AmongUsWrapper>
-    </CharacterContainer>
     <BottomVignette />
   </AboutContainer>
 );
@@ -158,7 +133,7 @@ const AboutMeContent = tw(motion.div)`
   font-outerRegular
   text-sm
   leading-6
-  text-primary/60
+  text-primary/75
   sm:leading-9
   xl:w-[35%]
   xl:text-[0.9rem]
@@ -174,16 +149,6 @@ const CarouselContainer = tw.div`
   flex-col
   gap-3
   xl:flex
-`;
-
-const CharacterContainer = tw.div`
-  pointer-events-none
-  absolute
-  bottom-0
-  z-10
-  w-screen
-  origin-bottom
-  scale-[0.5]
 `;
 
 const CarouselRow = tw.div`
@@ -232,7 +197,7 @@ const Tooltip = tw.div`
   -translate-y-[80%]
   whitespace-nowrap
   rounded-md
-  bg-[#1C172E]/95
+  bg-surface/95
   px-3
   py-1.5
   opacity-0
@@ -258,18 +223,6 @@ const DeveloperName = tw.span`
   lg:text-2xl
 `;
 
-const MarioWrapper = tw(motion.div)`
-  absolute
-  -bottom-44
-  sm:-bottom-64
-`;
-
-const AmongUsWrapper = tw(motion.div)`
-  absolute
-  -bottom-40
-  sm:-bottom-52
-`;
-
 const SocialIcon = tw(Image)`
   p-0.5
   opacity-80
@@ -289,7 +242,7 @@ const TopVignette = tw.div`
   w-full
   bg-gradient-to-t
   from-transparent
-  to-[#1C172E]
+  to-canvas-bg
   lg:h-24
 `;
 
@@ -302,6 +255,6 @@ const BottomVignette = tw.div`
   w-full
   bg-gradient-to-b
   from-transparent
-  to-[#1C172E]
+  to-canvas-bg
   lg:h-24
 `;

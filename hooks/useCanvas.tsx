@@ -14,16 +14,16 @@ const useCanvas = () => {
 
     switch (currentSection) {
       case 'hero':
-        systemRef.current.setColor(78, 58, 128);
+        systemRef.current.setColor(72, 72, 84);
         break;
       case 'about':
-        systemRef.current.setColor(79, 93, 163);
+        systemRef.current.setColor(64, 74, 92);
         break;
       case 'work':
-        systemRef.current.setColor(145, 71, 110);
+        systemRef.current.setColor(88, 66, 74);
         break;
       case 'connect':
-        systemRef.current.setColor(139, 68, 77);
+        systemRef.current.setColor(94, 62, 66);
         break;
     }
   }, [currentSection]);

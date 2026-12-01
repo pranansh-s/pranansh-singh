@@ -40,7 +40,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scrollbar-width: thin;
-  scrollbar-color: #3d3358 #1c172e;
+  scrollbar-color: #2a2a32 #0d0d0f;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -72,16 +72,16 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #1c172e;
+  background: #0d0d0f;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3d3358;
+  background: #2a2a32;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #5a4b7a;
+  background: #3f3f4b;
 }
 
 a:focus {

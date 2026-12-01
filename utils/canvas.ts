@@ -46,15 +46,15 @@ export class DelaunaySystem {
   private count: number;
   private mouseX: number = 0;
   private mouseY: number = 0;
-  private color: Color = { r: 65, g: 41, b: 90 };
-  private targetColor: Color = { r: 65, g: 41, b: 90 };
+  private color: Color = { r: 72, g: 72, b: 84 };
+  private targetColor: Color = { r: 72, g: 72, b: 84 };
   private lastFrameTime: number = 0;
   private vertices: number[][] = [];
   private boundMouseMove: (e: MouseEvent) => void;
   private boundVisibilityChange: () => void;
   private isDesktop: boolean = false;
   private isPaused: boolean = false;
-  private cachedBgStyle: string = '#1C172E';
+  private cachedBgStyle: string = '#0D0D0F';
 
   constructor(canvas: HTMLCanvasElement, count?: number) {
     this.canvas = canvas;

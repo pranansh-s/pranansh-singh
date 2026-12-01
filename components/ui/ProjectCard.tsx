@@ -85,7 +85,7 @@ const ProjectTab: FC<IProjectTab> = ({ item, isActive, onClick }) => {
         </YearTag>
         <span>{item.name}</span>
       </ProjectHeader>
-      <TabMeta>[{item.tools[0]}]</TabMeta>
+      <TabMeta>{item.tools[0]}</TabMeta>
       <TabMarquee />
     </StyledProjectTab>
   );
@@ -174,7 +174,7 @@ const ProjectDetails: FC<IProjectDetails> = ({ item, isActive }) => {
                   <MetaBlock>
                     {item.toolIcons && (
                       <MetaGroup>
-                        <MetaLabel>[stack]</MetaLabel>
+                        <MetaLabel>Stack</MetaLabel>
                         <ToolIconsContainer>
                           {item.toolIcons.map(icon => {
                             const name =
@@ -190,7 +190,7 @@ const ProjectDetails: FC<IProjectDetails> = ({ item, isActive }) => {
                       </MetaGroup>
                     )}
                     <MetaGroup>
-                      <MetaLabel>[highlights]</MetaLabel>
+                      <MetaLabel>Highlights</MetaLabel>
                       <ToolTagsContainer>
                         {item.tools.map((tool, i) => (
                           <ToolTag key={i}>{tool}</ToolTag>
@@ -309,10 +309,10 @@ const TabMeta = tw.span`
   text-xs
   uppercase
   tracking-widest
-  text-primary/50
+  text-primary/65
   transition-colors
   duration-300
-  group-hover:text-primary/90
+  group-hover:text-primary/95
   lg:block
 `;
 
@@ -403,7 +403,7 @@ const MetaLabel = tw.span`
   text-xs
   uppercase
   tracking-widest
-  text-black/60
+  text-black/75
 `;
 
 const AboutBlock = tw.div`
@@ -446,7 +446,7 @@ const ProjectAbout = tw.p`
   font-outerRegular
   text-xs
   leading-6
-  text-black/80
+  text-black/90
   sm:text-sm
   md:leading-8
   xl:text-base
@@ -491,7 +491,7 @@ const ToolTag = tw.span`
   font-outerRegular
   text-xs
   leading-7
-  text-black/80
+  text-black/90
   sm:text-sm
 `;
 

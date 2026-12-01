@@ -1,3 +1,5 @@
+import { KeyboardEvent } from 'react';
+
 import { motion } from 'framer-motion';
 import tw from 'tailwind-styled-components';
 
@@ -31,6 +33,12 @@ const Navbar = () => {
           key={section.id}
           $isActive={currentSection === section.id}
           onClick={() => scrollTo(section.id)}
+          onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              scrollTo(section.id);
+            }
+          }}
           aria-label={`Navigate to ${section.id}`}
           role="button"
           tabIndex={0}

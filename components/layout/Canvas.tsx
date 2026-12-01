@@ -13,7 +13,7 @@ const Canvas = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
-        className="absolute h-screen w-screen shadow-[inset_0px_0px_80px_60px_rgba(28,23,46,0.5)]"
+        className="absolute h-screen w-screen shadow-[inset_0px_0px_80px_60px_rgba(13,13,15,0.6)]"
       />
     </CanvasContainer>
   );
