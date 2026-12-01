@@ -52,17 +52,26 @@ export default Navbar;
 
 const NavbarContainer = tw(motion.nav)`
   fixed
-  right-0
+  top-0
+  bottom-0
+  right-3
   z-20
-  m-2
+  my-auto
   hidden
-  h-screen
+  h-fit
   flex-col
   items-center
   justify-center
   gap-7
+  rounded-full
+  border
+  border-primary/10
+  bg-canvas-bg/50
+  px-3
+  py-5
+  backdrop-blur-sm
   sm:flex
-  md:m-8
+  md:right-6
 `;
 
 const NavDot = tw.div<{ $isActive: boolean }>`

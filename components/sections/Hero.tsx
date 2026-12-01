@@ -123,7 +123,7 @@ const MutedTagline = tw(motion.sub)`
   whitespace-nowrap
   font-outerRegular
   text-xl
-  text-primary/55
+  text-primary/40
   transition-[color]
   duration-300
   hover:text-secondary
@@ -142,7 +142,7 @@ const HandwrittenQuote = tw(motion.sub)`
   text-2xl
   !leading-[3rem]
   tracking-widest
-  text-primary/55
+  text-primary/40
   transition-[color]
   duration-300
   hover:text-secondary

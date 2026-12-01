@@ -51,7 +51,8 @@ const WorkContainer = tw.section`
   max-w-[1600px]
   flex-col
   gap-6
-  border-b-2
+  border-b
+  border-primary/10
   p-sm
   sm:gap-20
   md:p-md

@@ -76,13 +76,16 @@ const About = () => (
     <Header title="about" />
     <AboutMeContent {...staggerContainer}>
       <motion.p {...swipeUpRevealChild}>
-        Hey, I&apos;m <DeveloperName>Pranansh Singh</DeveloperName> — a systems and frontend engineer who likes knowing
-        what happens beneath the surface. Whether it&apos;s a Rust game engine, a Game Boy Advance emulator, or a
-        multiplayer web app, I enjoy turning low-level ideas into fast, tactile software.
+        I&apos;m <DeveloperName>Pranansh</DeveloperName>. I build software for the web and closer to the metal,
+        usually wherever speed and feel overlap.
       </motion.p>
       <motion.p {...swipeUpRevealChild}>
-        I care about the details people feel even when they can&apos;t name them: clean state boundaries, predictable
-        performance, and interfaces that stay responsive under real load.
+        I like knowing what happens a layer below what I&apos;m using, whether that&apos;s a browser layout pass, a
+        shader pipeline, or hardware timing. Most days I&apos;m writing Rust, TypeScript, or C++, trying to make
+        dense systems feel effortless to use.
+      </motion.p>
+      <motion.p {...swipeUpRevealChild}>
+        Currently studying at NIT Patna and shipping open source tools from Lucknow.
       </motion.p>
       <SocialLinkContainer>
         {SocialLinks.map((item: IconLink, idx: number) => (
@@ -117,6 +120,7 @@ const AboutContainer = tw.section`
   rounded-xl
   border-2
   border-primary/10
+  pt-md
   p-sm
   pb-24
   md:p-md
@@ -133,7 +137,7 @@ const AboutMeContent = tw(motion.div)`
   font-outerRegular
   text-sm
   leading-6
-  text-primary/75
+  text-primary-muted
   sm:leading-9
   xl:w-[35%]
   xl:text-[0.9rem]
@@ -166,6 +170,8 @@ const SkillCard = tw(motion.div)`
   items-center
   justify-center
   rounded-xl
+  border
+  border-primary/10
 `;
 
 const SocialLinkContainer = tw.div`

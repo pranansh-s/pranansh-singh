@@ -5,50 +5,51 @@ export type Card = {
 };
 
 const Row1: Card[] = [
-  { name: 'React', logo: '/logos/react.svg', color: '000000' },
-  { name: 'Tailwind CSS', logo: '/logos/tailwindcss.svg', color: 'FFFFFF' },
-  { name: 'Next.js', logo: '/logos/nextjs.svg', color: 'FFFFFF' },
-  { name: 'Node.js', logo: '/logos/nodejs.svg', color: 'FFFFFF' },
-  { name: 'Redux', logo: '/logos/redux.svg', color: 'FFFFFF' },
-  { name: 'AWS', logo: '/logos/aws.svg', color: 'FFFFFF' },
-  { name: 'Cloudinary', logo: '/logos/cloudinary.svg', color: 'FFFFFF' },
-  { name: 'i18next', logo: '/logos/i18next.svg', color: 'FFFFFF' },
-  { name: 'Material UI', logo: '/logos/material-ui.svg', color: 'FFFFFF' },
-  { name: 'Firebase', logo: '/logos/firebase.svg', color: '000000' },
-  { name: 'Express', logo: '/logos/express.svg', color: 'FFFFFF' },
+  { name: 'Rust', logo: '/logos/rust.svg', color: 'E4E4E7' },
+  { name: 'TypeScript', logo: '/logos/typescript.svg', color: 'E4E4E7' },
+  { name: 'C/C++', logo: '/logos/c++.svg', color: '16161A' },
+  { name: 'React', logo: '/logos/react.svg', color: '16161A' },
+  { name: 'Next.js', logo: '/logos/nextjs.svg', color: 'E4E4E7' },
+  { name: 'Node.js', logo: '/logos/nodejs.svg', color: 'E4E4E7' },
+  { name: 'PostgreSQL', logo: '/logos/postgresql.svg', color: 'E4E4E7' },
+  { name: 'SQL', logo: '/logos/sql.svg', color: 'E4E4E7' },
 ];
 
 const Row2: Card[] = [
-  { name: 'TypeScript', logo: '/logos/typescript.svg', color: 'FFFFFF' },
-  { name: 'JavaScript', logo: '/logos/javascript.svg', color: 'FFFFFF' },
-  { name: 'Python', logo: '/logos/python.svg', color: '000000' },
-  { name: 'SQL', logo: '/logos/sql.svg', color: 'FFFFFF' },
-  { name: 'Rust', logo: '/logos/rust.svg', color: 'FFFFFF' },
-  { name: 'C/C++', logo: '/logos/c++.svg', color: '000000' },
-  { name: 'CSS', logo: '/logos/css.svg', color: 'FFFFFF' },
-  { name: 'C#', logo: '/logos/c_sharp.svg', color: '000000' },
+  { name: 'Tailwind CSS', logo: '/logos/tailwindcss.svg', color: 'E4E4E7' },
+  { name: 'JavaScript', logo: '/logos/javascript.svg', color: 'E4E4E7' },
+  { name: 'Python', logo: '/logos/python.svg', color: '16161A' },
+  { name: 'Express', logo: '/logos/express.svg', color: 'E4E4E7' },
+  { name: 'Prisma', logo: '/logos/prisma.svg', color: 'E4E4E7' },
+  { name: 'GraphQL', logo: '/logos/graphql.svg', color: '16161A' },
+  { name: 'Redux', logo: '/logos/redux.svg', color: 'E4E4E7' },
+  { name: 'i18next', logo: '/logos/i18next.svg', color: 'E4E4E7' },
 ];
 
 const Row3: Card[] = [
-  { name: 'MongoDB', logo: '/logos/mongodb.svg', color: 'FFFFFF' },
-  { name: 'Socket.IO', logo: '/logos/socket-io.svg', color: 'FFFFFF' },
-  { name: 'Airtable', logo: '/logos/airtable.svg', color: '000000' },
-  { name: 'WebRTC', logo: '/logos/webrtc.svg', color: 'FFFFFF' },
-  { name: 'Three.js', logo: '/logos/threejs.svg', color: 'FFFFFF' },
-  { name: 'Framer Motion', logo: '/logos/framer-motion.svg', color: '000000' },
-  { name: 'Zod', logo: '/logos/zod.svg', color: '0107AA' },
+  { name: 'Redis', logo: '/logos/redis.svg', color: '16161A' },
+  { name: 'Docker', logo: '/logos/docker.svg', color: 'E4E4E7' },
+  { name: 'OpenGL', logo: '/logos/opengl.svg', color: '16161A' },
+  { name: 'WebGPU', logo: '/logos/webgpu.svg', color: 'E4E4E7' },
+  { name: 'Three.js', logo: '/logos/threejs.svg', color: 'E4E4E7' },
+  { name: 'Socket.IO', logo: '/logos/socket-io.svg', color: 'E4E4E7' },
+  { name: 'WebRTC', logo: '/logos/webrtc.svg', color: 'E4E4E7' },
+  { name: 'SDL2', logo: '/logos/sdl2.svg', color: 'E4E4E7' },
 ];
 
 const Row4: Card[] = [
-  { name: 'Docker', logo: '/logos/docker.svg', color: 'FFFFFF' },
-  { name: 'SDL2', logo: '/logos/sdl2.svg', color: 'FFFFFF' },
-  { name: 'Redis', logo: '/logos/redis.svg', color: '000000' },
-  { name: 'Cloudflare', logo: '/logos/cloudflare.svg', color: 'FFFFFF' },
-  { name: 'DigitalOcean', logo: '/logos/digitalocean.svg', color: 'FFFFFF' },
+  { name: 'GSAP', logo: '/logos/gsap.svg', color: '16161A' },
+  { name: 'Framer Motion', logo: '/logos/framer-motion.svg', color: '16161A' },
+  { name: 'MongoDB', logo: '/logos/mongodb.svg', color: 'E4E4E7' },
+  { name: 'AWS', logo: '/logos/aws.svg', color: 'E4E4E7' },
+  { name: 'Firebase', logo: '/logos/firebase.svg', color: '16161A' },
+  { name: 'Cloudflare', logo: '/logos/cloudflare.svg', color: 'E4E4E7' },
+  { name: 'DigitalOcean', logo: '/logos/digitalocean.svg', color: 'E4E4E7' },
+  { name: 'CSS', logo: '/logos/css.svg', color: 'E4E4E7' },
 ];
 
 export const RowAll: Card[][] = [[...Row4], [...Row3], [...Row2], [...Row1]];
 export const RowAllResponsive: Card[][] = [
-  [...Row4, ...Row3],
-  [...Row2, ...Row1],
+  [...Row1, ...Row3],
+  [...Row2, ...Row4],
 ];

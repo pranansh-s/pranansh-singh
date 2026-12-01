@@ -309,10 +309,10 @@ const TabMeta = tw.span`
   text-xs
   uppercase
   tracking-widest
-  text-primary/65
+  text-primary/50
   transition-colors
   duration-300
-  group-hover:text-primary/95
+  group-hover:text-primary/90
   lg:block
 `;
 

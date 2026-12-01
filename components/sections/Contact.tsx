@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Image from 'next/image';
 
 import { motion } from 'framer-motion';
 import tw from 'tailwind-styled-components';
@@ -6,14 +7,18 @@ import tw from 'tailwind-styled-components';
 import Header from '@/components/ui/Header';
 
 import { staggerContainer, swipeUpRevealChild } from '@/constants/motion';
+import { IconLink, SocialLinks } from '@/constants/socials';
+
+const EMAIL = 'prananshsingh@gmail.com';
 
 const inputFields = [
-  { name: 'name', label: 'Name', type: 'text', placeholder: 'what should I call you?' },
-  { name: 'email', label: 'Email', type: 'email', placeholder: 'where should I reply?' },
+  { name: 'name', label: 'Name', type: 'text', placeholder: 'what should I call you?', autoComplete: 'name' },
+  { name: 'email', label: 'Email', type: 'email', placeholder: 'where should I reply?', autoComplete: 'email' },
 ] as const;
 
 const Contact = () => {
   const [formData, setFormData] = useState({ email: '', name: '', body: '' });
+  const [copied, setCopied] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -25,7 +30,17 @@ const Contact = () => {
     if (!email.length || !name.length || !body.length) return;
     const subject = encodeURIComponent(`project: ${name}`);
     const mailBody = encodeURIComponent(`${body}\n\n— ${name} (${email})`);
-    window.location.href = `mailto:prananshsingh@gmail.com?subject=${subject}&body=${mailBody}`;
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${mailBody}`;
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
   };
 
   return (
@@ -42,6 +57,7 @@ const Contact = () => {
                 type={field.type}
                 value={formData[field.name]}
                 placeholder={field.placeholder}
+                autoComplete={field.autoComplete}
                 onChange={handleInputChange}
                 required
               />
@@ -63,6 +79,50 @@ const Contact = () => {
             Send message <SubmitArrow aria-hidden>&rarr;</SubmitArrow>
           </SubmitButton>
         </StyledForm>
+        <InfoColumn
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.5 }}
+        >
+          <InfoGroup>
+            <InfoLabel>Email</InfoLabel>
+            <EmailRow>
+              <EmailLink href={`mailto:${EMAIL}`}>{EMAIL}</EmailLink>
+              <CopyAction type="button" onClick={handleCopyEmail} aria-label="Copy email address">
+                {copied ? 'Copied' : 'Copy'}
+              </CopyAction>
+            </EmailRow>
+          </InfoGroup>
+
+          <InfoGroup>
+            <InfoLabel>Location</InfoLabel>
+            <InfoValue>Lucknow, India</InfoValue>
+          </InfoGroup>
+
+          <InfoGroup>
+            <InfoLabel>Elsewhere</InfoLabel>
+            <SocialIconsRow>
+              {SocialLinks.map((item: IconLink) => (
+                <SocialIconLink
+                  key={item.name}
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.name}
+                >
+                  <Image
+                    width={22}
+                    height={22}
+                    src={item.icon}
+                    alt={item.name}
+                    className="opacity-70 transition-opacity duration-200 hover:opacity-100"
+                  />
+                </SocialIconLink>
+              ))}
+            </SocialIconsRow>
+          </InfoGroup>
+        </InfoColumn>
       </ContactContent>
     </ContactContainer>
   );
@@ -86,17 +146,21 @@ const ContactContainer = tw.section`
 const ContactContent = tw.div`
   flex
   flex-col
-  items-start
+  items-stretch
+  gap-12
+  xl:flex-row
+  xl:items-start
+  xl:gap-16
 `;
 
 const StyledForm = tw(motion.form)`
   flex
   w-full
-  max-w-3xl
   flex-col
   gap-10
   font-outerRegular
   sm:gap-12
+  xl:w-3/5
 `;
 
 const Field = tw(motion.div)`
@@ -111,7 +175,7 @@ const FieldLabel = tw.label`
   text-xs
   uppercase
   tracking-widest
-  text-primary/75
+  text-primary/60
   transition-colors
   duration-300
   group-focus-within:text-secondary
@@ -125,10 +189,10 @@ const StyledInput = tw.input`
   bg-transparent
   py-3
   text-xl
-  text-primary/95
+  text-primary
   transition-[border-color]
   duration-300
-  placeholder:text-primary/45
+  placeholder:text-primary/35
   focus:border-secondary/70
   focus:outline-none
   sm:py-4
@@ -145,10 +209,10 @@ const StyledTextArea = tw.textarea`
   bg-transparent
   py-3
   text-xl
-  text-primary/95
+  text-primary
   transition-[border-color]
   duration-300
-  placeholder:text-primary/45
+  placeholder:text-primary/35
   focus:border-secondary/70
   focus:outline-none
   sm:py-4
@@ -181,4 +245,96 @@ const SubmitArrow = tw.span`
   transition-transform
   duration-300
   group-hover:translate-x-3
+`;
+
+const InfoColumn = tw(motion.aside)`
+  flex
+  w-full
+  flex-col
+  items-start
+  gap-10
+  pt-2
+  xl:w-2/5
+  xl:pl-16
+`;
+
+const InfoGroup = tw.div`
+  flex
+  flex-col
+  items-start
+  gap-2.5
+`;
+
+const InfoLabel = tw.span`
+  font-outerRegular
+  text-xs
+  uppercase
+  tracking-widest
+  text-primary/50
+`;
+
+const InfoValue = tw.span`
+  font-outerRegular
+  text-base
+  text-primary/80
+  sm:text-lg
+`;
+
+const EmailRow = tw.div`
+  flex
+  flex-wrap
+  items-center
+  gap-4
+`;
+
+const EmailLink = tw.a`
+  hov
+  font-outerRegular
+  text-base
+  text-primary/90
+  underline
+  decoration-primary/20
+  underline-offset-8
+  transition-colors
+  duration-200
+  hover:text-secondary
+  hover:decoration-secondary
+  sm:text-xl
+  md:cursor-none
+`;
+
+const CopyAction = tw.button`
+  hov
+  font-outerRegular
+  text-xs
+  uppercase
+  tracking-widest
+  text-primary/60
+  underline
+  decoration-primary/20
+  underline-offset-4
+  transition-colors
+  duration-200
+  hover:text-secondary
+  hover:decoration-secondary
+  md:cursor-none
+`;
+
+const SocialIconsRow = tw.div`
+  mt-1
+  flex
+  items-center
+  gap-5
+`;
+
+const SocialIconLink = tw.a`
+  hov
+  flex
+  items-center
+  rounded-full
+  p-1.5
+  transition-colors
+  duration-200
+  hover:bg-secondary/15
+  md:cursor-none
 `;

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <polygon points="64,18 108,43 108,85 64,110 20,85 20,43" fill="none" stroke="#005A9C" stroke-width="6"/>
+  <polygon points="64,34 94,51 94,77 64,94 34,77 34,51" fill="#005A9C" opacity="0.25"/>
+  <text x="64" y="72" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="22" fill="#005A9C">GPU</text>
+</svg>
